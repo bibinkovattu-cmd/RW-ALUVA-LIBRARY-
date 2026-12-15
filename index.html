@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="R/W Library"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="manifest" href="./manifest.json">
+<title>R/W Aluva Library</title>
+<style>
+:root{--g:#173d35;--g2:#28634d;--cream:#f3e8cf;--bg:#f5f6f2;--ink:#17231f;--muted:#68756f;--line:#dce3dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
+header{background:var(--g);color:white;padding:18px 18px 14px}header h1{margin:0;font-size:21px;letter-spacing:.5px}header p{margin:5px 0 0;color:#e4eadf;font-size:12px}
+.clockbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.12);font-size:12px;color:#fff}.clockbar strong{font-size:13px;font-variant-numeric:tabular-nums}
+nav{display:flex;gap:7px;padding:10px;background:white;overflow:auto;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;background:#edf2ed;color:var(--g);padding:10px 13px;border-radius:20px;font-weight:650}
+nav button.active{background:var(--g);color:white}
+main{padding:15px;max-width:760px;margin:auto}.panel{display:none}.panel.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:25px;color:var(--g)}.stat span,.muted{color:var(--muted);font-size:12px}
+h2{font-size:19px;margin:8px 0 13px}h3{font-size:15px;margin:0 0 10px}
+form{display:grid;gap:9px;margin-bottom:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input,select{width:100%;padding:12px;border:1px solid #cbd6cc;border-radius:10px;background:white;font:inherit;min-width:0}
+button.primary{background:var(--g);color:white;border:0;padding:12px 15px;border-radius:10px;font-weight:700}
+button.small{border:1px solid var(--line);background:#f7faf7;color:var(--g);padding:7px 9px;border-radius:8px;margin:3px}
+.list{display:grid;gap:9px}.catalogueGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.catalogueCard{background:white;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.catalogueCover{width:100%;height:170px;object-fit:contain;background:#f1f3ef;border-radius:8px}.catalogueCard strong{display:block;margin-top:8px;overflow-wrap:anywhere}.catalogueCard .muted{display:block;margin-top:3px}.catalogueCard .tag{margin-top:7px}.catalogueAvailability{font-size:11px;margin-top:7px;color:var(--g);font-weight:650}.item{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item strong{display:block}.bookCover{width:64px;height:88px;object-fit:cover;border-radius:7px;border:1px solid var(--line);background:#f1f3ef;flex-shrink:0}.bookInfo{display:flex;gap:11px;align-items:flex-start;min-width:0}.bookInfo>div{min-width:0}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#eaf2eb;color:var(--g);font-size:11px;margin-top:5px}
+.tag.warn{background:#fff1d7;color:#8b5a00}.tag.late{background:#fde7e4;color:#a12d22}
+.toolbar{display:flex;gap:8px;margin:10px 0}.toolbar input{flex:1}
+.empty{padding:20px;text-align:center;color:var(--muted);background:white;border-radius:12px}
+.historyOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:10;padding:18px;overflow:auto}.historyBox{max-width:620px;margin:7vh auto;background:white;border-radius:16px;padding:16px;max-height:86vh;overflow:auto}.historyHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.historyRow{padding:12px 0;border-bottom:1px solid var(--line)}.progressGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.progressStat{background:#edf4ee;border-radius:10px;padding:10px}.progressStat b{display:block;color:var(--g);font-size:21px}.progressStat span{font-size:11px;color:var(--muted)}.progressSection{background:#f8faf7;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}.notice{background:#fff8e8;border:1px solid #ead9ad;border-radius:12px;padding:12px;margin:12px 0;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.catalogueGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><h1>📚 R/W ALUVA LIBRARY</h1><p>Your Library, Your Books · Installable PWA v1.8 · Admin Reports</p>
+<div class="clockbar"><span id="liveDate">Date</span><strong id="liveTime">Time</strong></div><div style="margin-top:10px"><button id="installAppBtn" class="small" style="display:none;background:#f3e8cf;color:#173d35;font-weight:700">📲 Install App</button></div></header>
+<nav id="tabs">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="books">Books</button><button data-tab="catalogue">Book Catalogue</button><button data-tab="members">Members</button><button data-tab="issue">Issue / Return</button><button data-tab="reminders">Reminders</button><button data-tab="reports">Reports</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<h2>ലൈബ്രറി Dashboard</h2>
+<div class="stats">
+<div class="stat"><b id="totalBooks">0</b><span>ആകെ പുസ്തകങ്ങൾ</span></div><div class="stat"><b id="availableBooks">0</b><span>ലഭ്യമായവ</span></div><div class="stat"><b id="totalMembers">0</b><span>അംഗങ്ങൾ</span></div><div class="stat"><b id="issuedBooks">0</b><span>നൽകിയ പുസ്തകങ്ങൾ</span></div>
+</div>
+<div class="notice">ഈ Prototype-ൽ ഡാറ്റ ഈ ഫോണിലെ ബ്രൗസറിൽ സൂക്ഷിക്കുന്നു. യഥാർത്ഥ OTP, Cloud Sync, പല ഫോണുകളിലേക്കുള്ള പങ്കിട്ട ഡാറ്റ എന്നിവ ഇനിയും ബന്ധിപ്പിച്ചിട്ടില്ല.</div>
+<h3>തിരികെ നൽകേണ്ടവ</h3><div id="homeDue" class="list"></div>
+<div class="card" style="margin-top:14px"><h3>📊 ഈ മാസത്തെ പ്രവർത്തനം</h3><div class="progressGrid"><div class="progressStat"><b id="monthIssued">0</b><span>ഈ മാസം Issue ചെയ്തത്</span></div><div class="progressStat"><b id="monthReturned">0</b><span>ഈ മാസം Return ചെയ്തത്</span></div><div class="progressStat"><b id="overdueCount">0</b><span>കാലാവധി കഴിഞ്ഞത്</span></div><div class="progressStat"><b id="monthRead">0</b><span>ഈ മാസം വായന പൂർത്തിയാക്കിയത്</span></div></div><p class="muted">വിശദമായ റിപ്പോർട്ടുകൾ Reports വിഭാഗത്തിൽ കാണാം.</p></div>
+</section>
+<section id="books" class="panel">
+<h2>പുസ്തകങ്ങൾ</h2>
+<form id="bookForm"><div class="grid2"><input id="bookNo" placeholder="Book Number *" required><input id="bookTitle" placeholder="Book Name *" required></div>
+<div class="grid2"><input id="bookAuthor" placeholder="Author"><select id="bookCategory"><option value="">Category തിരഞ്ഞെടുക്കുക</option></select></div>
+<input id="newCategory" placeholder="പുതിയ Category (ആവശ്യമെങ്കിൽ)"><label class="muted" for="bookCover">പുസ്തകത്തിന്റെ കവർ ചിത്രം (ഫോണിലെ Gallery-യിൽ നിന്ന് തിരഞ്ഞെടുക്കാം)</label><input id="bookCover" type="file" accept="image/*"><img id="coverPreview" alt="Cover preview" style="display:none;width:76px;height:104px;object-fit:cover;border-radius:8px;border:1px solid var(--line)"><button class="primary">+ പുസ്തകം ചേർക്കുക</button></form>
+<div class="toolbar"><input id="bookSearch" placeholder="പേര് / നമ്പർ / എഴുത്തുകാരൻ തിരയുക"><select id="categoryFilter"><option value="">എല്ലാ വിഭാഗങ്ങളും</option></select></div>
+<div id="bookList" class="list"></div>
+</section>
+<section id="catalogue" class="panel">
+<h2>📚 Book Catalogue</h2>
+<p class="muted">കവർ ചിത്രങ്ങളോടെ ലൈബ്രറിയിലെ എല്ലാ പുസ്തകങ്ങളും കാണാം.</p>
+<div class="toolbar"><input id="catalogueSearch" placeholder="പുസ്തകപ്പേര് / നമ്പർ / എഴുത്തുകാരൻ തിരയുക"><select id="catalogueCategory"><option value="">എല്ലാ വിഭാഗങ്ങളും</option></select></div>
+<div id="catalogueCount" class="muted"></div>
+<div id="catalogueList" class="catalogueGrid"></div>
+</section>
+<section id="members" class="panel">
+<h2>അംഗങ്ങൾ</h2>
+<form id="memberForm"><div class="grid2"><input id="memberNo" placeholder="Member Number *" required><input id="memberName" placeholder="അംഗത്തിന്റെ പേര് *" required></div><div class="grid2"><input id="memberPhone" placeholder="Mobile Number" inputmode="tel"><input id="memberAddress" placeholder="വിലാസം"></div><button class="primary">+ അംഗത്തെ ചേർക്കുക</button></form>
+<div class="toolbar"><input id="memberSearch" placeholder="അംഗത്തിന്റെ പേര് / നമ്പർ തിരയുക"></div><div id="memberList" class="list"></div>
+</section>
+<section id="issue" class="panel">
+<h2>പുസ്തകം നൽകുക / തിരികെ വാങ്ങുക</h2>
+<form id="issueForm"><select id="issueMember" required><option value="">അംഗത്തെ തിരഞ്ഞെടുക്കുക</option></select><select id="issueBook" required><option value="">ലഭ്യമായ പുസ്തകം തിരഞ്ഞെടുക്കുക</option></select><label class="muted">പുസ്തകം നൽകിയ തീയതി</label><input id="issueDate" type="date" required><button class="primary">പുസ്തകം Issue ചെയ്യുക (30 ദിവസം)</button></form>
+<h3>നിലവിൽ അംഗങ്ങളുടെ കൈവശമുള്ള പുസ്തകങ്ങൾ</h3><div id="loanList" class="list"></div>
+</section>
+<section id="reminders" class="panel"><h2>Reminder & Due Date</h2><div class="notice">Issue തീയതി മുതൽ 30 ദിവസം. 25-ാം ദിവസം (5 ദിവസം ബാക്കി), 27-ാം ദിവസം (3 ദിവസം ബാക്കി), 30-ാം ദിവസം അറിയിപ്പ് പട്ടികയിൽ കാണിക്കും. ഈ Prototype തുറക്കുമ്പോഴാണ് പട്ടിക പുതുക്കുന്നത്.</div><div id="reminderList" class="list"></div></section>
+<section id="reports" class="panel">
+<h2>📊 Admin Dashboard & Reports</h2>
+<p class="muted">ലൈബ്രറിയുടെ പുസ്തക ഉപയോഗവും അംഗങ്ങളുടെ രേഖപ്പെടുത്തിയ വായനാ പുരോഗതിയും.</p>
+<div class="progressSection"><h3>ഈ മാസത്തെ റിപ്പോർട്ട്</h3><div class="progressGrid"><div class="progressStat"><b id="rIssued">0</b><span>Issue ചെയ്ത പുസ്തകങ്ങൾ</span></div><div class="progressStat"><b id="rReturned">0</b><span>Return ചെയ്ത പുസ്തകങ്ങൾ</span></div><div class="progressStat"><b id="rOverdue">0</b><span>Overdue</span></div><div class="progressStat"><b id="rRead">0</b><span>വായന പൂർത്തിയാക്കി അടയാളപ്പെടുത്തിയത്</span></div></div><div class="muted" id="reportMonthLabel"></div></div>
+<div class="progressSection"><h3>🏆 ഈ മാസത്തെ മികച്ച വായനക്കാരൻ</h3><div id="bestReader" class="muted">വായനാ രേഖകൾ ലഭ്യമല്ല.</div></div>
+<div class="progressSection"><h3>👥 അംഗങ്ങളുടെ വായനാ പുരോഗതി</h3><div id="memberReport" class="list"></div></div>
+<div class="progressSection"><h3>📚 വിഭാഗം തിരിച്ചുള്ള വായന</h3><div id="categoryReport"></div></div>
+<div class="notice">കുറിപ്പ്: വായിച്ചു പൂർത്തിയാക്കിയതായി അംഗമോ ലൈബ്രേറിയനോ അടയാളപ്പെടുത്തിയ പുസ്തകങ്ങളാണ് വായനാ കണക്കിൽ ഉൾപ്പെടുന്നത്. Issue/Return രേഖകൾ മാത്രം വായന പൂർത്തിയായതായി കണക്കാക്കുന്നില്ല.</div>
+</section>
+</main><div id="historyOverlay" class="historyOverlay" onclick="if(event.target===this)closeHistory()"><div class="historyBox"><div class="historyHead"><h2 id="historyTitle">Book History</h2><button class="small" onclick="closeHistory()">Close ✕</button></div><div id="historyContent"></div></div></div><footer>R/W Aluva Library · PWA v1.8</footer>
+<script>
+const KEY='rwAluvaLibraryV1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"books":[],"members":[],"loans":[],"categories":["നോവൽ","ചെറുകഥ","കവിത","ചരിത്രം","ജീവചരിത്രം","ആത്മകഥ","യാത്രാവിവരണം","ശാസ്ത്രം","സാഹിത്യം","ബാലസാഹിത്യം","മതം / ദർശനം","റഫറൻസ്","മറ്റുള്ളവ"]}');
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const nowISO=()=>new Date().toISOString();
+const dateTime=iso=>iso?new Date(iso).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const updateClock=()=>{const n=new Date();$('liveDate').textContent=n.toLocaleDateString('ml-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});$('liveTime').textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateAdd=(d,n)=>{let x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const activeLoans=()=>db.loans.filter(x=>!x.returnDate);
+function tabs(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()})}
+function fillCategories(){let opts=db.categories.map(c=>`<option>${esc(c)}</option>`).join('');$('bookCategory').innerHTML='<option value="">Category തിരഞ്ഞെടുക്കുക</option>'+opts;$('categoryFilter').innerHTML='<option value="">എല്ലാ വിഭാഗങ്ങളും</option>'+opts;$('catalogueCategory').innerHTML='<option value="">എല്ലാ വിഭാഗങ്ങളും</option>'+opts}
+function render(){
+fillCategories();let loans=activeLoans();
+$('totalBooks').textContent=db.books.length;$('availableBooks').textContent=db.books.filter(b=>!loans.some(l=>l.bookId===b.id)).length;$('totalMembers').textContent=db.members.length;$('issuedBooks').textContent=loans.length;
+let q=$('bookSearch').value.toLowerCase(),cat=$('categoryFilter').value;
+let bs=db.books.filter(b=>(!cat||b.category===cat)&&[b.no,b.title,b.author].join(' ').toLowerCase().includes(q));
+$('bookList').innerHTML=bs.length?bs.map(b=>{let l=loans.find(x=>x.bookId===b.id),m=l&&db.members.find(y=>y.id===l.memberId);return `<div class="item"><div class="bookInfo">${b.coverData?`<img class="bookCover" src="${b.coverData}" alt="${esc(b.title)} cover">`:`<div class="bookCover" style="display:grid;place-items:center;color:#829087;font-size:22px">📖</div>`}<div><strong>${esc(b.title)}</strong><span class="muted">#${esc(b.no)} · ${esc(b.author||'Author ഇല്ല')}</span><br><span class="tag">${esc(b.category||'Uncategorised')}</span>${b.createdAt?`<div class="muted">ചേർത്തത്: ${dateTime(b.createdAt)}</div>`:''}${l?`<br><span class="tag warn">കൈവശം: ${esc(m?.name||'അംഗം')} · Due ${fmt(l.dueDate)}</span><div class="muted">Issue: ${dateTime(l.issuedAt||l.issueDate+'T00:00:00')}</div>`:''}</div></div><div><button class="small" onclick="openCoverPicker('${b.id}')">${b.coverData?'കവർ മാറ്റുക':'കവർ ചേർക്കുക'}</button><input id="coverPick-${b.id}" type="file" accept="image/*" style="display:none" onchange="changeBookCover('${b.id}',this.files[0])"><button class="small" onclick="deleteBook('${b.id}')">Delete</button></div></div>`}).join(''):'<div class="empty">പുസ്തകങ്ങൾ ചേർത്തിട്ടില്ല.</div>';
+let cq=$('catalogueSearch').value.toLowerCase(),cc=$('catalogueCategory').value;
+let catalogueBooks=db.books.filter(b=>(!cc||b.category===cc)&&[b.no,b.title,b.author].join(' ').toLowerCase().includes(cq)).sort((a,b)=>a.title.localeCompare(b.title,'ml'));
+$('catalogueCount').textContent=`കാണിക്കുന്നത് ${catalogueBooks.length} / ${db.books.length} പുസ്തകങ്ങൾ`;
+$('catalogueList').innerHTML=catalogueBooks.length?catalogueBooks.map(b=>{let loan=loans.find(l=>l.bookId===b.id),holder=loan&&db.members.find(m=>m.id===loan.memberId);return `<article class="catalogueCard">${b.coverData?`<img class="catalogueCover" src="${b.coverData}" alt="${esc(b.title)} കവർ">`:`<div class="catalogueCover" style="display:grid;place-items:center;font-size:42px;color:#829087">📖</div>`}<strong>${esc(b.title)}</strong><span class="muted">Book #${esc(b.no)}</span><span class="muted">${esc(b.author||'എഴുത്തുകാരൻ നൽകിയിട്ടില്ല')}</span><span class="tag">${esc(b.category||'മറ്റുള്ളവ')}</span><div class="catalogueAvailability">${loan?`കൈവശം: ${esc(holder?.name||'അംഗം')}`:'ലഭ്യമാണ്'}</div></article>`}).join(''):'<div class="empty">തിരച്ചിലിന് അനുയോജ്യമായ പുസ്തകങ്ങൾ കണ്ടെത്തിയില്ല.</div>';
+
+let mq=$('memberSearch').value.toLowerCase(),ms=db.members.filter(m=>[m.no,m.name,m.phone].join(' ').toLowerCase().includes(mq));
+$('memberList').innerHTML=ms.length?ms.map(m=>{let ml=loans.filter(l=>l.memberId===m.id);return `<div class="item"><div><strong>${esc(m.name)}</strong><span class="muted">Member #${esc(m.no)} · ${esc(m.phone||'Phone ഇല്ല')}</span>${m.createdAt?`<div class="muted">ചേർത്തത്: ${dateTime(m.createdAt)}</div>`:''}<br><span class="tag">${ml.length} പുസ്തകം കൈവശം</span>${ml.map(l=>{let b=db.books.find(x=>x.id===l.bookId);return `<div class="muted">${esc(b?.title||'പുസ്തകം')} · Issue ${dateTime(l.issuedAt||l.issueDate+'T00:00:00')} · Due ${fmt(l.dueDate)}</div>`}).join('')}<div><button class="small" onclick="showHistory('${m.id}')">📖 Book History (${db.loans.filter(l=>l.memberId===m.id).length})</button></div></div><div><button class="small" onclick="deleteMember('${m.id}')">Delete</button></div></div>`}).join(''):'<div class="empty">അംഗങ്ങളെ ചേർത്തിട്ടില്ല.</div>';
+$('issueMember').innerHTML='<option value="">അംഗത്തെ തിരഞ്ഞെടുക്കുക</option>'+db.members.map(m=>`<option value="${m.id}">${esc(m.no)} – ${esc(m.name)}</option>`).join('');
+let available=db.books.filter(b=>!loans.some(l=>l.bookId===b.id));$('issueBook').innerHTML='<option value="">ലഭ്യമായ പുസ്തകം തിരഞ്ഞെടുക്കുക</option>'+available.map(b=>`<option value="${b.id}">${esc(b.no)} – ${esc(b.title)}</option>`).join('');
+$('loanList').innerHTML=loans.length?loans.map(l=>{let b=db.books.find(x=>x.id===l.bookId),m=db.members.find(x=>x.id===l.memberId);return `<div class="item"><div><strong>${esc(b?.title||'പുസ്തകം ഇല്ല')}</strong><span class="muted">${esc(m?.name||'അംഗം ഇല്ല')}</span><div class="muted">Issue: ${dateTime(l.issuedAt||l.issueDate+'T00:00:00')}</div><span class="tag ${l.dueDate<today()?'late':'warn'}">Due ${fmt(l.dueDate)}</span></div><button class="small" onclick="returnBook('${l.id}')">Return</button></div>`}).join(''):'<div class="empty">ഇപ്പോൾ Issue ചെയ്ത പുസ്തകങ്ങളില്ല.</div>';
+let due=loans.map(l=>({...l,days:Math.round((new Date(l.dueDate+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000)})).filter(l=>[5,3,0].includes(l.days)||l.days<0);
+const dueHTML=due.length?due.map(l=>{let b=db.books.find(x=>x.id===l.bookId),m=db.members.find(x=>x.id===l.memberId);let msg=l.days<0?`${Math.abs(l.days)} ദിവസം വൈകി`:l.days===0?'ഇന്ന് അവസാന തീയതി':`${l.days} ദിവസം ബാക്കി`;return `<div class="item"><div><strong>${esc(b?.title||'പുസ്തകം')}</strong><span class="muted">${esc(m?.name||'അംഗം')} · ${msg}</span></div><span class="tag ${l.days<=0?'late':'warn'}">${l.days<0?'Overdue':'Reminder'}</span></div>`}).join(''):'<div class="empty">ഇപ്പോൾ Reminder ഒന്നുമില്ല.</div>';
+$('reminderList').innerHTML=dueHTML;$('homeDue').innerHTML=dueHTML;
+
+// Monthly activity and member reading reports (based on recorded events).
+const monthKeyNow=today().slice(0,7);
+const monthIssued=db.loans.filter(l=>(l.issuedAt||l.issueDate||'').slice(0,7)===monthKeyNow);
+const monthReturned=db.loans.filter(l=>(l.returnedAt||l.returnDate||'').slice(0,7)===monthKeyNow);
+const monthReadLoans=db.loans.filter(l=>(l.readCompletedAt||'').slice(0,7)===monthKeyNow);
+const overdue=loans.filter(l=>l.dueDate<today()).length;
+$('monthIssued').textContent=monthIssued.length;$('monthReturned').textContent=monthReturned.length;$('overdueCount').textContent=overdue;$('monthRead').textContent=monthReadLoans.length;
+$('rIssued').textContent=monthIssued.length;$('rReturned').textContent=monthReturned.length;$('rOverdue').textContent=overdue;$('rRead').textContent=monthReadLoans.length;
+$('reportMonthLabel').textContent='റിപ്പോർട്ട് മാസം: '+monthKeyNow;
+
+const memberStats=db.members.map(m=>{let all=db.loans.filter(l=>l.memberId===m.id);let completed=all.filter(l=>l.readCompletedAt);let thisMonth=completed.filter(l=>l.readCompletedAt.slice(0,7)===monthKeyNow).length;let current=all.filter(l=>!l.returnDate).length;let catCounts={};completed.forEach(l=>{let b=db.books.find(x=>x.id===l.bookId);let c=b?.category||'മറ്റുള്ളവ';catCounts[c]=(catCounts[c]||0)+1});let topCat=Object.entries(catCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'ഇനിയും രേഖയില്ല';return {m,all:all.length,completed:completed.length,thisMonth,current,topCat}});
+const ranked=[...memberStats].sort((a,b)=>b.thisMonth-a.thisMonth||b.completed-a.completed);
+const best=ranked[0];
+$('bestReader').innerHTML=best&&best.thisMonth>0?`<strong>${esc(best.m.name)}</strong> — ഈ മാസം ${best.thisMonth} പുസ്തകം വായിച്ചു പൂർത്തിയാക്കിയതായി രേഖപ്പെടുത്തി.`:'ഈ മാസം വായന പൂർത്തിയാക്കിയതായി രേഖപ്പെടുത്തിയിട്ടില്ല.';
+$('memberReport').innerHTML=memberStats.length?memberStats.sort((a,b)=>b.completed-a.completed).map(s=>`<div class="item"><div><strong>${esc(s.m.name)}</strong><span class="muted">Member #${esc(s.m.no)}</span><div class="muted">ആകെ വായന: ${s.completed} · ഈ മാസം: ${s.thisMonth} · Issue ചരിത്രം: ${s.all}</div><div class="muted">കൈവശമുള്ളത്: ${s.current} · കൂടുതൽ വായിച്ച വിഭാഗം: ${esc(s.topCat)}</div></div><span class="tag">${s.completed} വായന</span></div>`).join(''):'<div class="empty">അംഗങ്ങൾ ചേർത്തിട്ടില്ല.</div>';
+const categoryTotals={};monthReadLoans.forEach(l=>{let b=db.books.find(x=>x.id===l.bookId);let c=b?.category||'മറ്റുള്ളവ';categoryTotals[c]=(categoryTotals[c]||0)+1});
+$('categoryReport').innerHTML=Object.keys(categoryTotals).length?Object.entries(categoryTotals).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="muted">${esc(c)}: <strong>${n} പുസ്തകം</strong></div>`).join(''):'<span class="muted">ഈ മാസം വായനാ രേഖകളില്ല.</span>';
+}
+function id(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
+async function makeCoverData(file){if(!file)return '';if(!file.type.startsWith('image/'))throw new Error('ചിത്ര ഫയൽ മാത്രം തിരഞ്ഞെടുക്കുക.');let src=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});let img=await new Promise((resolve,reject)=>{let i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src});let scale=Math.min(1,700/Math.max(img.width,img.height));let canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',0.78)}
+$('bookCover').onchange=()=>{let f=$('bookCover').files[0];if(!f){$('coverPreview').style.display='none';return}let r=new FileReader();r.onload=()=>{$('coverPreview').src=r.result;$('coverPreview').style.display='block'};r.readAsDataURL(f)};
+$('bookForm').onsubmit=async e=>{e.preventDefault();let c=$('newCategory').value.trim()||$('bookCategory').value;if(!c){alert('Category തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പുതിയ Category നൽകുക.');return}if(db.books.some(b=>b.no===$('bookNo').value.trim())){alert('ഈ Book Number നിലവിലുണ്ട്.');return}try{let coverData=await makeCoverData($('bookCover').files[0]);if(!db.categories.includes(c))db.categories.push(c);db.books.push({id:id(),no:$('bookNo').value.trim(),title:$('bookTitle').value.trim(),author:$('bookAuthor').value.trim(),category:c,coverData,createdAt:nowISO()});e.target.reset();$('coverPreview').style.display='none';save()}catch(err){alert(err.message||'കവർ ചിത്രം ചേർക്കാൻ കഴിഞ്ഞില്ല.')}};
+$('memberForm').onsubmit=e=>{e.preventDefault();if(db.members.some(m=>m.no===$('memberNo').value.trim())){alert('ഈ Member Number നിലവിലുണ്ട്.');return}db.members.push({id:id(),no:$('memberNo').value.trim(),name:$('memberName').value.trim(),phone:$('memberPhone').value.trim(),address:$('memberAddress').value.trim(),createdAt:nowISO()});e.target.reset();save()};
+$('issueForm').onsubmit=e=>{e.preventDefault();let bookId=$('issueBook').value,memberId=$('issueMember').value,issueDate=$('issueDate').value;if(!bookId||!memberId||!issueDate)return;if(activeLoans().some(l=>l.bookId===bookId)){alert('ഈ പുസ്തകം ഇതിനകം Issue ചെയ്തിട്ടുണ്ട്.');return}db.loans.push({id:id(),bookId,memberId,issueDate,issuedAt:nowISO(),dueDate:dateAdd(issueDate,30),returnDate:null,returnedAt:null});$('issueDate').value=today();save();alert('പുസ്തകം Issue ചെയ്തു. Due Date: '+fmt(dateAdd(issueDate,30)))};
+
+window.showHistory=memberId=>{let m=db.members.find(x=>x.id===memberId);if(!m)return;let hs=db.loans.filter(l=>l.memberId===memberId).sort((a,b)=>(b.issuedAt||b.issueDate).localeCompare(a.issuedAt||a.issueDate));let completed=hs.filter(l=>l.readCompletedAt);let cats={};completed.forEach(l=>{let b=db.books.find(x=>x.id===l.bookId);let c=b?.category||'മറ്റുള്ളവ';cats[c]=(cats[c]||0)+1});let catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);let monthKey=d=>d?d.slice(0,7):'';let months={};completed.forEach(l=>{let k=monthKey(l.readCompletedAt);if(k)months[k]=(months[k]||0)+1});let monthRows=Object.entries(months).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);$('historyTitle').textContent=`${m.name} · വായനാ പുരോഗതി`;let summary=`<div class="progressSection"><h3>📈 വായനാ പുരോഗതി</h3><div class="progressGrid"><div class="progressStat"><b>${completed.length}</b><span>വായിച്ചു പൂർത്തിയാക്കിയതായി അടയാളപ്പെടുത്തിയത്</span></div><div class="progressStat"><b>${hs.length}</b><span>ആകെ Issue ചെയ്ത പുസ്തകങ്ങൾ</span></div><div class="progressStat"><b>${hs.filter(l=>!l.returnDate).length}</b><span>ഇപ്പോൾ കൈവശമുള്ളത്</span></div><div class="progressStat"><b>${monthRows[0]?.[1]||0}</b><span>ഏറ്റവും പുതിയ രേഖപ്പെടുത്തിയ മാസത്തിലെ വായന</span></div></div><p class="muted">വായന പൂർത്തിയാക്കിയതായി അംഗമോ ലൈബ്രേറിയനോ അടയാളപ്പെടുത്തിയ പുസ്തകങ്ങൾ മാത്രമാണ് വായനാ കണക്കിൽ ഉൾപ്പെടുന്നത്.</p>${catRows.length?'<h3>വിഭാഗംപ്രകാരമുള്ള വായന</h3>'+catRows.map(([c,n])=>`<div class="muted">${esc(c)}: <strong>${n}</strong></div>`).join(''):''}${monthRows.length?'<h3 style="margin-top:10px">മാസംപ്രകാരമുള്ള വായന</h3>'+monthRows.map(([mo,n])=>`<div class="muted">${esc(mo)}: <strong>${n} പുസ്തകം</strong></div>`).join(''):''}</div>`;let history=hs.length?hs.map(l=>{let b=db.books.find(x=>x.id===l.bookId);let returned=l.returnedAt||(l.returnDate?l.returnDate+'T00:00:00':null);let late=l.returnDate&&l.returnDate>l.dueDate;return `<div class="historyRow"><strong>${esc(b?.title||'പുസ്തകം ലഭ്യമല്ല')}</strong><div class="muted">Book #${esc(b?.no||'—')} · ${esc(b?.author||'')}</div><div class="muted">എടുത്തത്: ${dateTime(l.issuedAt||l.issueDate+'T00:00:00')}</div><div class="muted">Due Date: ${fmt(l.dueDate)}</div><div class="muted">${returned?'തിരികെ നൽകിയത്: '+dateTime(returned):'ഇപ്പോഴും കൈവശമുണ്ട്'}</div><span class="tag ${l.readCompletedAt?'':'warn'}">${l.readCompletedAt?'വായന പൂർത്തിയായി':!returned?'Issued':late?'വൈകി Return ചെയ്തു':'Returned'}</span><div><button class="small" onclick="toggleReadComplete('${l.id}')">${l.readCompletedAt?'വായിച്ചിട്ടില്ലെന്ന് മാറ്റുക':'✓ വായിച്ചു പൂർത്തിയാക്കി'}</button>${l.readCompletedAt?`<div class="muted">വായന പൂർത്തിയാക്കിയത്: ${dateTime(l.readCompletedAt)}</div>`:''}</div></div>`}).join(''):'<div class="empty">ഈ അംഗം ഇതുവരെ പുസ്തകങ്ങളൊന്നും എടുത്തിട്ടില്ല.</div>';$('historyContent').innerHTML=summary+'<h3>📚 പുസ്തകങ്ങളുടെ ചരിത്രം</h3>'+history;$('historyOverlay').style.display='block'};
+window.toggleReadComplete=loanId=>{let l=db.loans.find(x=>x.id===loanId);if(!l)return;if(l.readCompletedAt){if(confirm('വായന പൂർത്തിയാക്കിയതായി നൽകിയ അടയാളം മാറ്റണോ?'))delete l.readCompletedAt}else{l.readCompletedAt=nowISO()}save();showHistory(l.memberId)};
+window.closeHistory=()=>{$('historyOverlay').style.display='none'};
+window.returnBook=loanId=>{let l=db.loans.find(x=>x.id===loanId);if(l){l.returnDate=today();l.returnedAt=nowISO();save();alert('Return രേഖപ്പെടുത്തി: '+dateTime(l.returnedAt))}};
+window.openCoverPicker=bookId=>{let picker=$('coverPick-'+bookId);if(picker)picker.click()};
+window.changeBookCover=async(bookId,file)=>{if(!file)return;try{let coverData=await makeCoverData(file);let book=db.books.find(b=>b.id===bookId);if(!book)return;book.coverData=coverData;save();alert('പുസ്തകത്തിന്റെ കവർ ചിത്രം അപ്‌ഡേറ്റ് ചെയ്തു.')}catch(err){alert(err.message||'കവർ ചിത്രം അപ്‌ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല.')}};
+window.deleteBook=bookId=>{if(activeLoans().some(l=>l.bookId===bookId)){alert('Issue ചെയ്തിരിക്കുന്ന പുസ്തകം Delete ചെയ്യാൻ കഴിയില്ല. ആദ്യം Return ചെയ്യുക.');return}if(confirm('ഈ പുസ്തകം നീക്കണോ?')){db.books=db.books.filter(b=>b.id!==bookId);save()}};
+window.deleteMember=memberId=>{if(activeLoans().some(l=>l.memberId===memberId)){alert('പുസ്തകങ്ങൾ കൈവശമുള്ള അംഗത്തെ നീക്കാൻ കഴിയില്ല.');return}if(confirm('ഈ അംഗത്തെ നീക്കണോ?')){db.members=db.members.filter(m=>m.id!==memberId);save()}};
+['bookSearch','categoryFilter','memberSearch','catalogueSearch','catalogueCategory'].forEach(x=>$(x).addEventListener('input',render));$('issueDate').value=today();tabs();updateClock();setInterval(updateClock,1000);render();
+let deferredInstallPrompt=null;
+const installBtn=document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installBtn.style.display='inline-block'});
+installBtn.addEventListener('click',async()=>{if(!deferredInstallPrompt){alert('Chrome മെനുവിൽ നിന്ന് “Add to Home screen” തിരഞ്ഞെടുക്കാം.');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installBtn.style.display='none'});
+window.addEventListener('appinstalled',()=>{installBtn.style.display='none';alert('R/W Aluva Library ഇൻസ്റ്റാൾ ചെയ്തു.')});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed',err)));
+</script></body></html>
